@@ -2,6 +2,7 @@
 
 Ambagan is a plain website (no build step) plus a free Supabase database.
 Friends open a group link and type the group's passcode. Nobody signs up.
+You, the owner, manage everything with an owner PIN.
 
 ## 1. Create the database (Supabase, free)
 
@@ -25,24 +26,45 @@ Friends open a group link and type the group's passcode. Nobody signs up.
 3. Your site is live at `https://<project>.vercel.app`. Every change you push to
    GitHub redeploys it automatically.
 
-## 3. Bring over your old groups
+## 3. Become the owner
 
-Open the site > **Profile** > **Import backup** and choose
-`ambagan-old-groups.json` (sent separately; keep it out of the website folder). Pick a passcode for them. Each group gets a new link,
-which you can copy with **Invite friends** inside the group.
+The owner (you) is the only one who can create, rename and delete groups and change
+passcodes. To claim it, make a one-time setup code. In the Supabase SQL Editor, run
+this with your own code in place of `YOUR-SETUP-CODE`:
+
+```sql
+insert into public.ambagan_owner (id, setup_hash)
+values (1, extensions.crypt('YOUR-SETUP-CODE', extensions.gen_salt('bf', 8)))
+on conflict (id) do update set setup_hash = excluded.setup_hash
+where public.ambagan_owner.pin_hash is null;
+```
+
+Then open the site > **Profile** > **First time? Set up with your setup code**, enter
+the code and choose your owner PIN. The code stops working once it's used. On any
+other phone or laptop, sign in under **Profile** with the PIN.
+
+## 4. Share groups
+
+Inside a group, tap **Share** to copy its link and passcode (or use your phone's share
+sheet). Friends open the link and type the passcode once; no sign-up. With them, a
+friend can see that group only, add and edit expenses and payments, and manage its
+people.
+
+## 5. Bring over old groups (optional)
+
+As the owner: **Profile** > **Import backup**, choose the backup file, and pick a
+passcode for the imported groups.
 
 ## Good to know
 
-- **Sharing:** Inside a group, **Invite friends** copies the link and passcode for
-  your group chat. Anyone with both can view and edit that group. You can change a
-  group's passcode under **Members**; everyone then needs the new one.
-- **Wrong passcodes:** After 10 wrong passcodes in a row, a group locks for 10 minutes.
-- **Which groups you see:** Each phone remembers the groups opened on it. A new phone
-  or browser needs the link and passcode again.
-- **Receipts:** Photos are shrunk before upload, 5 MB max. Anyone who has a
-  photo's address can open it.
-- **Free-plan pause:** Free Supabase projects pause after about a week with no use.
-  If the app says it can't reach the server, open your Supabase dashboard and click
-  **Restore project**. Your data is kept.
-- **Backups:** **Profile** > **Export backup** saves a copy of your groups to a file.
-- **Vercel's free plan** is for personal, non-commercial use.
+- After 10 wrong passcodes in a row, a group locks for 10 minutes. After 10 wrong
+  owner PINs, owner sign-in locks for 15 minutes.
+- Group passcodes are stored so the owner can see them when sharing. The owner PIN is
+  only stored as a hash; if you forget it, clear `pin_hash` in the `ambagan_owner`
+  table and make a new setup code.
+- Receipt photos are shrunk before upload, can only go into an existing group's folder,
+  and can be opened by anyone who has the photo's address.
+- Free Supabase projects pause after about a week with no use. If the app can't reach
+  the server, open Supabase and click **Restore project**. Your data is kept.
+- **Profile** > **Export backup** (owner) saves a copy of every group to a file.
+- Vercel's free plan is for personal, non-commercial use.

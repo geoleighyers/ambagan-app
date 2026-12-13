@@ -8,7 +8,7 @@
 <meta property="og:title" content="Ambagan · Magkano share ko?">
 <meta property="og:description" content="Split bills with your barkada. No sign-up needed.">
 <meta property="og:image" content="og-image.png">
-<meta name="theme-color" content="#0f5e5a">
+<meta name="theme-color" content="#f3ece1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 40'%3E%3Ccircle cx='24' cy='20' r='10' fill='%23f7b733'/%3E%3Cpath d='M2 28q9-7 18 0t18 0 6-2' stroke='%232bb3c4' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Cpath d='M6 35q9-6 18 0t16 0' stroke='%2314706b' stroke-width='3.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -18,7 +18,7 @@
    PICTURE: tropical scene (mountain, nipa hut, palm, hibiscus) behind every page title; jeepney in the sidebar; illustrated group covers
    COLOUR and TYPE: cream ground, deep teal sidebar, mint / pink / mango cards, hibiscus + sun accents; Baloo 2 headings, Nunito body
    LAYOUT: teal sidebar + top search; title with scene; three stat cards; card columns; bottom tab bar on phones */
-:root{color-scheme:light dark;--bg:light-dark(#fbf4ec,#0f1c1c);--card:light-dark(#fffdf9,#162726);--ink:light-dark(#173032,#f1ebe2);--mute:light-dark(#5d6c6b,#a0b3af);--line:light-dark(#efe4d7,#26393a);--teal:light-dark(#14706b,#35b2a6);--side:light-dark(#0f5e5a,#0b3e3c);--mint:light-dark(#d3f1e9,#153f3a);--pink:light-dark(#fde0e4,#40222a);--yel:light-dark(#fdeec9,#3a301b);--red:light-dark(#cf3650,#ff8597);--grn:light-dark(#178357,#62d6a2);--gold:light-dark(#8a6200,#f4d27c);--sh:0 2px 14px light-dark(rgb(120 80 40/.08),rgb(0 0 0/.3))}
+:root{color-scheme:light dark;--bg:light-dark(#fbf4ec,#0f1c1c);--card:light-dark(#fffdf9,#162726);--ink:light-dark(#173032,#f1ebe2);--mute:light-dark(#5d6c6b,#a0b3af);--line:light-dark(#efe4d7,#26393a);--teal:light-dark(#14706b,#35b2a6);--side:light-dark(#f3ece1,#18211f);--mint:light-dark(#d3f1e9,#153f3a);--pink:light-dark(#fde0e4,#40222a);--yel:light-dark(#fdeec9,#3a301b);--red:light-dark(#cf3650,#ff8597);--grn:light-dark(#178357,#62d6a2);--gold:light-dark(#8a6200,#f4d27c);--sh:0 2px 14px light-dark(rgb(120 80 40/.08),rgb(0 0 0/.3))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
@@ -86,18 +86,19 @@ a{color:inherit}.num{font-variant-numeric:tabular-nums;white-space:nowrap}.mute{
 <symbol id="i-bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 20v-7M12 20V5M19 20v-10"/></symbol>
 <symbol id="i-image" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></symbol>
 <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.7l7.4-4.2M8.3 13.3l7.4 4.2"/></symbol>
 <symbol id="i-edit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></symbol>
 </svg>
 
 <style>
 .shell{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh;background:linear-gradient(90deg,var(--side) 250px,var(--bg) 250px)}#view{overflow-x:clip}
-.side{background:var(--side);color:#fff;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:22px 14px 0;overflow:hidden}
-.logo{display:flex;align-items:center;gap:6px;text-decoration:none;color:#fff;padding:0 10px 22px}
+.side{background:var(--side);color:var(--ink);border-right:1px solid var(--line);position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:22px 14px 0;overflow:hidden}
+.logo{display:flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);padding:0 10px 22px}
 .logo svg{width:46px;height:40px}.logo b{font:800 30px/1 "Baloo 2",sans-serif;position:relative}
 .logo b::after{content:"";position:absolute;left:4px;right:-2px;bottom:-5px;height:4px;border-radius:4px;background:#f7b733;transform:rotate(-2deg)}
 .side nav{display:grid;gap:6px}
-.side nav a{display:flex;gap:14px;align-items:center;padding:12px 16px;border-radius:14px;color:#e2f3ef;text-decoration:none;font-weight:700;font-size:17px;min-height:48px}
-.side nav a:hover{background:rgb(255 255 255/.08)}.side nav a.on{background:#2b9087;color:#fff}
+.side nav a{display:flex;gap:14px;align-items:center;padding:12px 16px;border-radius:14px;color:var(--ink);text-decoration:none;font-weight:700;font-size:17px;min-height:48px}
+.side nav a:hover{background:light-dark(rgb(0 0 0/.05),rgb(255 255 255/.06))}.side nav a.on{background:var(--mint);color:var(--teal)}
 .side .jeep{margin-top:auto;width:calc(100% + 28px);margin-left:-14px;height:190px}
 .topbar{display:flex;align-items:center;gap:14px;padding:12px clamp(16px,3vw,32px);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
 .topbar .logo{display:none;color:var(--ink);padding:0}.topbar .logo b{font-size:24px}
@@ -111,14 +112,14 @@ a{color:inherit}.num{font-variant-numeric:tabular-nums;white-space:nowrap}.mute{
 .tabbar{display:none}
 input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #f7b733;outline-offset:2px}
 @media(max-width:900px){.shell{grid-template-columns:minmax(0,1fr);background:var(--bg)}.side{display:none}.topbar .logo{display:flex}.topbar .logo svg{width:36px;height:32px}
- .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;background:var(--side);z-index:6;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
- .tabbar a{flex:1;display:grid;justify-items:center;gap:2px;color:#cfe9e4;text-decoration:none;font-size:12px;font-weight:700;padding:6px 0;border-radius:12px;min-height:50px}.tabbar a.on{color:#fff;background:#2b9087}
+ .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;background:var(--side);border-top:1px solid var(--line);box-shadow:0 -4px 16px rgb(0 0 0/.06);z-index:6;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+ .tabbar a{flex:1;display:grid;justify-items:center;gap:2px;color:var(--mute);text-decoration:none;font-size:12px;font-weight:700;padding:6px 0;border-radius:12px;min-height:50px}.tabbar a.on{color:var(--teal);background:var(--mint)}
  body{padding-bottom:80px}}
 @media(max-width:600px){.gs input{padding-left:42px;font-size:15px}.topbar{gap:10px}.topbar .logo b{display:none}}
 </style>
 <div id="shell" class="shell" hidden>
   <aside class="side">
-    <a class="logo" href="#dashboard"><svg viewBox="0 0 46 40"><circle cx="24" cy="20" r="10" fill="#f7b733"/><path d="M24 3v4M11 8l3 3M37 8l-3 3M7 19h4M41 19h-4" stroke="#f7b733" stroke-width="2.6" stroke-linecap="round"/><path d="M2 28q9-7 18 0t18 0 6-2" stroke="#5fd3e0" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M6 35q9-6 18 0t16 0" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round"/></svg><b>Ambagan</b></a>
+    <a class="logo" href="#dashboard"><svg viewBox="0 0 46 40"><circle cx="24" cy="20" r="10" fill="#f7b733"/><path d="M24 3v4M11 8l3 3M37 8l-3 3M7 19h4M41 19h-4" stroke="#f7b733" stroke-width="2.6" stroke-linecap="round"/><path d="M2 28q9-7 18 0t18 0 6-2" stroke="#5fd3e0" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M6 35q9-6 18 0t16 0" stroke="var(--teal)" stroke-width="3.4" fill="none" stroke-linecap="round"/></svg><b>Ambagan</b></a>
     <nav>
       <a href="#dashboard" data-nav="dashboard"><svg class="i"><use href="#i-home"/></svg>Home</a>
       <a href="#groups" data-nav="groups"><svg class="i"><use href="#i-users"/></svg>Groups</a>
@@ -304,7 +305,7 @@ select.mini{min-height:38px;border-radius:999px;border:1px solid var(--line);bac
 .dev{position:relative;min-height:340px}
 .lap{background:#2a3335;border-radius:18px 18px 6px 6px;padding:12px;box-shadow:0 30px 60px rgb(0 0 0/.18);width:88%}
 .scr{background:#fbf4ec;border-radius:8px;display:grid;grid-template-columns:28% minmax(0,1fr);overflow:hidden;color:#173032;min-height:250px;font-size:12px}
-.scr .sb{background:#0f5e5a;color:#e2f3ef;padding:12px 10px;display:grid;gap:6px;align-content:start;font-weight:700}.scr .sb span{padding:6px 8px;border-radius:8px}.scr .sb span:first-child{font:800 16px "Baloo 2";color:#fff}.scr .sb .on{background:#f8c94a;color:#3b2a00}
+.scr .sb{background:#f3ece1;color:#173032;border-right:1px solid #e6dccd;padding:12px 10px;display:grid;gap:6px;align-content:start;font-weight:700}.scr .sb span{padding:6px 8px;border-radius:8px}.scr .sb span:first-child{font:800 16px "Baloo 2";color:#173032}.scr .sb .on{background:#f8c94a;color:#3b2a00}
 .scr .mn{padding:14px}.scr h4{font:800 20px "Baloo 2";margin:0 0 8px}
 .scr .tot{background:#d3f1e9;border-radius:12px;padding:10px 12px;position:relative;overflow:hidden}.scr .tot b{font:800 22px "Baloo 2";display:block}.scr .tot svg{position:absolute;right:-6px;bottom:-8px;width:140px;height:70px}
 .scr .li{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #efe4d7}.scr .li small{display:block;color:#5d6c6b}

@@ -50,7 +50,16 @@ sheet). Friends open the link and type the passcode once; no sign-up. With them,
 friend can see that group only, add and edit expenses and payments, and manage its
 people.
 
-## 5. Bring over old groups (optional)
+## 5. Close a trip: Excel + archive
+
+Anyone in a group can tap **Export to Excel** (Quick Actions) for a spreadsheet with a
+summary, every expense with each person's share, every payment with date paid and
+remarks, and the people list. When everyone is settled up, the owner sees
+**Archive group…**: after the Excel file is downloaded, archiving deletes the detailed
+entries and keeps only the total, the number of expenses and the dates. It can't be
+undone, and the database refuses to archive a group that isn't fully settled.
+
+## 6. Bring over old groups (optional)
 
 As the owner: **Profile** > **Import backup**, choose the backup file, and pick a
 passcode for the imported groups.

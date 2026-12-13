@@ -227,6 +227,7 @@ begin
   s := ambagan_auth(p_id, p_pass);
   if s not in ('owner', 'member') then return jsonb_build_object('error', s); end if;
   if coalesce(p_item->>'id', '') = '' or octet_length(p_item::text) > 20000 then return jsonb_build_object('error', 'bad_item'); end if;
+  if exists (select 1 from ambagan_groups where id = p_id and data ? 'archived') then return jsonb_build_object('error', 'archived'); end if;
   if (select count(*) from ambagan_items where group_id = p_id) >= 5000
      and not exists (select 1 from ambagan_items where group_id = p_id and id = p_item->>'id') then
     return jsonb_build_object('error', 'too_many');
@@ -243,6 +244,7 @@ declare s text;
 begin
   s := ambagan_auth(p_id, p_pass);
   if s not in ('owner', 'member') then return jsonb_build_object('error', s); end if;
+  if exists (select 1 from ambagan_groups where id = p_id and data ? 'archived') then return jsonb_build_object('error', 'archived'); end if;
   delete from ambagan_items where group_id = p_id and id = p_item_id;
   update ambagan_groups set updated_at = now() where id = p_id;
   return jsonb_build_object('ok', true);
@@ -271,6 +273,32 @@ begin
   return jsonb_build_object('ok', true);
 end $$;
 
+-- Archive a fully settled group (owner only): keeps only the totals and deletes the
+-- detailed entries. Refuses if anyone still owes anything.
+create or replace function public.ambagan_archive(p_id text, p_pass text)
+returns jsonb language plpgsql security definer set search_path = public, extensions as $$
+declare s text; unsettled int; total bigint; n int; d1 text; d2 text; summary jsonb;
+begin
+  s := ambagan_auth(p_id, p_pass);
+  if s = 'member' then return jsonb_build_object('error', 'owner_only'); end if;
+  if s <> 'owner' then return jsonb_build_object('error', s); end if;
+  if exists (select 1 from ambagan_groups where id = p_id and data ? 'archived') then return jsonb_build_object('error', 'archived'); end if;
+  select count(*) into unsettled from (
+    select person, sum(amt) as bal from (
+      select data->>'paidBy' as person, (data->>'amount')::bigint as amt from ambagan_items where group_id = p_id
+      union all
+      select sp.key, -(sp.value)::bigint from ambagan_items i, jsonb_each_text(coalesce(i.data->'split', '{}'::jsonb)) sp where i.group_id = p_id
+    ) t group by person) b where bal <> 0;
+  if unsettled > 0 then return jsonb_build_object('error', 'not_settled'); end if;
+  select coalesce(sum((data->>'amount')::bigint), 0), count(*), min(data->>'date'), max(data->>'date')
+    into total, n, d1, d2
+    from ambagan_items where group_id = p_id and coalesce(data->>'kind', 'expense') <> 'payment';
+  summary := jsonb_build_object('at', now(), 'total', total, 'count', n, 'from', d1, 'to', d2);
+  delete from ambagan_items where group_id = p_id;
+  update ambagan_groups set data = data || jsonb_build_object('archived', summary), updated_at = now() where id = p_id;
+  return jsonb_build_object('ok', true, 'archived', summary);
+end $$;
+
 -- Used by the receipt upload rule: uploads must go into the folder of a group that exists.
 create or replace function public.ambagan_group_exists(p_path text)
 returns boolean language sql stable security definer set search_path = public as $$
@@ -291,6 +319,7 @@ grant execute on function public.ambagan_put_item(text, text, jsonb)            
 grant execute on function public.ambagan_del_item(text, text, text)              to anon, authenticated;
 grant execute on function public.ambagan_del_group(text, text)                   to anon, authenticated;
 grant execute on function public.ambagan_set_pass(text, text, text)              to anon, authenticated;
+grant execute on function public.ambagan_archive(text, text)                    to anon, authenticated;
 grant execute on function public.ambagan_group_exists(text)                      to anon, authenticated;
 
 -- Receipt photos: a public bucket. Files get long random names inside their group's

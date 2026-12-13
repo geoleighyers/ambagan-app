@@ -5,6 +5,6 @@
 // Both are safe to publish: the database only lets the app through
 // its passcode-checked functions.
 window.AMBAGAN_CONFIG = {
-  url: 'YOUR_SUPABASE_URL',
-  key: 'YOUR_SUPABASE_PUBLISHABLE_KEY'
+  url: 'https://ojgjdbzonqlpufjfoxmo.supabase.co',
+  key: 'sb_publishable_oo-nTkZmnYxtQBC9dfgjcQ_0tTJ8RRS'
 };

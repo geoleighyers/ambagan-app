@@ -192,15 +192,15 @@ button.row{width:100%;background:none;border-inline:0;border-bottom:0;text-align
  .hero{padding-right:34%;min-height:110px}.hero .scene{width:62%;height:150px;top:-20px;opacity:.9}.hero h1{font-size:34px}.spark{width:26px;height:26px}}
 </style>
 <style>
-.dn{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:center}
+.dn{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;justify-items:center}
 .dring{position:relative;width:150px;height:150px}.dring svg{width:100%;height:100%}
 .dc{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font-size:12px;color:var(--mute)}.dc b{color:var(--ink);font-size:16px}
-.leg{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px}.leg li{display:grid;grid-template-columns:12px minmax(0,1fr) auto auto;gap:8px;align-items:center}.leg i{width:12px;height:12px;border-radius:4px}
+.leg{list-style:none;margin:0;padding:0;display:grid;gap:0;font-size:15px;width:100%}.leg li{display:grid;grid-template-columns:12px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}.leg li:first-child{border-top:0}.leg li span:nth-child(3){min-width:3em;text-align:right}.leg i{width:12px;height:12px;border-radius:4px}
 .tl{list-style:none;margin:0;padding:0}.tl li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:10px 0;position:relative}
 .tl li::before{content:"";position:absolute;left:19px;top:52px;bottom:-8px;border-left:2px dotted var(--line)}.tl li:last-child::before{display:none}
 .tl .rs{margin-top:2px}
 select.mini{min-height:38px;border-radius:999px;border:1px solid var(--line);background:var(--card);padding:0 12px;font-size:14px;font-weight:700}
-@media(max-width:420px){.dn{grid-template-columns:minmax(0,1fr);justify-items:center}.leg{width:100%}}
+
 </style>
 <style>
 .tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:4px 0 20px;position:relative;z-index:1}

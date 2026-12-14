@@ -111,11 +111,11 @@ const needMe=()=>groups.length&&!groups.some(g=>meOf(g))?`<div class="notice">Te
 const startCard=()=>isOwner?`<div class="card" style="text-align:center;padding:34px;position:relative;z-index:1"><h2>Start your first group</h2><p class="mute">A trip, the condo bills, the office lunch fund. Then tap Share to send its link and passcode.</p><button class="btn teal" data-act="newg">${ic('plus')} Create new group</button></div>`:`<div class="card" style="text-align:center;padding:34px;position:relative;z-index:1"><h2>No groups on this device yet</h2><p class="mute">Open the group link you were sent and type its passcode. Groups you open show up here.</p><button class="btn ghost" data-act="joinlink">${ic('users')} I have a group link</button> <a class="btn ghost" href="#profile">${ic('user')} Owner sign in</a></div>`;
 
 function vDash(){
-  if(!loaded&&!groups.length)return hero('Good vibes, ka-ambag!','Here’s your Ambagan overview today.')+loadingMsg();
+  if(!loaded&&!groups.length)return hero('Mga kagastusan naten mga mima','Here’s your Ambagan overview today.')+loadingMsg();
   const m=mine();
   const recent=groups.flatMap(g=>X(g.id).filter(e=>e.kind!=='payment').map(e=>({g,e}))).sort((a,b)=>(b.e.date||'').localeCompare(a.e.date||'')||(b.e.created||0)-(a.e.created||0)).slice(0,4);
   const ev=events().slice(0,4);
-  return hero('Good vibes, ka-ambag!','Here’s your <u>Ambagan overview</u> today.')+needMe()+(groups.length?'':startCard())+
+  return hero('Mga kagastusan naten mga mima','Here’s your <u>Ambagan overview</u> today.')+needMe()+(groups.length?'':startCard())+
   `<div class="stats">${stat('mint','hand','Total owed to you',multi(m.get),'From '+ppl(m.getP,'from'))}${stat('pink','coins','Total you owe',multi(m.owe),'To '+ppl(m.oweP,'to'))}${stat('yel','checkc','Your share this month',multi(m.share),'Across '+plural(m.n,'expense'))}</div>
   <div class="grid3"><div class="col">
    <div class="card"><div class="chd"><h2>Your Active Groups</h2><a href="#groups">View all ${ic('chev')}</a></div>${groups.filter(g=>!g.archived).sort((a,b)=>(b.created||0)-(a.created||0)).slice(0,5).map(g=>`<a class="row" href="#g-${esc(g.id)}"><svg class="tile" style="overflow:hidden"><use href="#cv-${COVERS.includes(g.cover)?g.cover:'beach'}"/></svg><span><span class="rt">${esc(g.name)}</span><span class="rs">${plural(g.members.length,'member')}</span></span><span style="display:flex;gap:10px;align-items:center">${status(g)}</span></a>`).join('')||'<p class="empty">No groups yet.</p>'}</div>

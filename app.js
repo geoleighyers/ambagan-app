@@ -59,6 +59,7 @@ function mine(){const r={owe:{},get:{},oweP:[],getP:[],share:{},n:0};
     p.forEach(s=>{if(s.from===me){r.oweP.push({g,...s});r.owe[g.currency]=(r.owe[g.currency]||0)+s.amt}if(s.to===me){r.getP.push({g,...s});r.get[g.currency]=(r.get[g.currency]||0)+s.amt}});
     X(g.id).forEach(e=>{if(e.kind!=='payment'&&thisMonth(e.date)&&e.split?.[me]){r.share[g.currency]=(r.share[g.currency]||0)+e.split[me];r.n++}})}
   return r}
+const whoList=(list,key)=>{const t={};list.forEach(x=>{const n=nm(x.g,x[key]);t[n]=(t[n]||0)+x.amt});return Object.entries(t).map(([n])=>esc(n)).join(', ')};
 const ppl=(list,key)=>{const n=new Set(list.map(x=>x.g.id+':'+nm(x.g,x[key]))).size;return plural(n,'person').replace('persons','people')};
 function events(){const ev=[];for(const g of groups){ev.push({t:g.created||0,g,who:'',ic:'users',txt:`<b>${esc(g.name)}</b> was created`});
   X(g.id).forEach(e=>{if(e.kind==='payment'){const to=Object.keys(e.split||{})[0];ev.push({t:e.created||0,g,who:nm(g,e.paidBy),ic:'checkc',txt:`<b>${esc(nm(g,e.paidBy))}</b> paid <b>${esc(nm(g,to))}</b> ${fm(e.amount,g)} on ${dshort(e.date)}${VIA[e.via]?' via '+viaName(e.via):''}${e.notes?` — “${esc(e.notes)}”`:''}`})}
@@ -215,7 +216,7 @@ function vSettle(){
     return`<div class="row"${on?' style="background:color-mix(in srgb,var(--mint) 50%,transparent);border-radius:14px"':''}>${av(nm(s.g,who))}<span><span class="rt">${esc(nm(s.g,who))}</span><span class="rs">${esc(s.g.name)}</span></span><span style="display:flex;gap:8px;align-items:center"><span class="pill ${kind}" style="flex-direction:row"><span class="num">${fm(s.amt,s.g)}</span></span>${kind==='owe'?`<button class="btn ghost sm" data-act="sel" data-g="${esc(s.g.id)}" data-f="${esc(s.from)}" data-t="${esc(s.to)}" data-a="${s.amt}" aria-label="Pay ${esc(nm(s.g,who))}">${on?ic('check'):'Pay'}</button>`:`<button class="btn ghost sm" data-act="rem1" data-g="${esc(s.g.id)}" data-f="${esc(s.from)}" data-a="${s.amt}" aria-label="Copy a reminder for ${esc(nm(s.g,who))}">${ic('bell')}</button>`}</span></div>`};
   const pd=ui.paid;
   return hero('Settle up','Clear balances with your group and keep the <u>barkada in sync</u>.')+needMe()+
-  `<div class="stats">${stat('pink','coins','You owe',multi(m.owe),'To '+ppl(m.oweP,'to'))}${stat('mint','hand','You are owed',multi(m.get),'From '+ppl(m.getP,'from'))}${stat('yel','checkc','Net balance',multi(net,true),nv>0?'You should receive':nv<0?'You should pay':'All square')}</div>
+  `<div class="stats" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))">${stat('pink','coins','You need to pay',multi(m.owe),m.oweP.length?'To '+whoList(m.oweP,'to'):'Nothing to pay')}${stat('mint','hand','You’ll receive',multi(m.get),m.getP.length?'From '+whoList(m.getP,'from'):'Nobody owes you')}</div>
   <div class="sgrid"><div class="col">
    <div class="card"><div class="chd"><h2>People you owe</h2><span class="pill nil" style="flex-direction:row">${ppl(m.oweP,'to')}</span></div>${m.oweP.map(s=>pr(s,'owe')).join('')||'<p class="mute">You don’t owe anyone. Nice.</p>'}</div>
    <div class="card"><div class="chd"><h2>People who owe you</h2><span class="pill nil" style="flex-direction:row">${ppl(m.getP,'from')}</span></div>${m.getP.map(s=>pr(s,'get')).join('')||'<p class="mute">Nobody owes you right now.</p>'}</div>
